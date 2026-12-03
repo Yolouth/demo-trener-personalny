@@ -1,13 +1,19 @@
 ---
-import '../styles/global.css';
-import {Navbar,Footer,Announcement} from '../components/Shared';
-interface Props {title:string; description:string}
-const {title,description}=Astro.props;
+import BaseLayout from './BaseLayout.astro';
+import { Navbar, Footer, Announcement } from '../components/Shared';
+
+interface Props {
+  title: string;
+  description: string;
+}
 ---
-<!doctype html>
-<html lang="pl">
-<head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#09090B"/><meta name="description" content={description}/><meta name="robots" content="noindex, nofollow"/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/><title>{title} | KINETIK — Trening Personalny</title>
-</head>
-<body><a class="skip-link" href="#main">Przejdź do treści</a><Navbar path={Astro.url.pathname} client:load/><Announcement client:load/><main id="main"><slot/></main><Footer client:load/></body>
-</html>
+
+<BaseLayout {...Astro.props}>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <Navbar path={Astro.url.pathname} client:load />
+  <Announcement client:load />
+  <main id="main" class="page-content overflow-x-hidden min-w-0 max-w-full">
+    <slot />
+  </main>
+  <Footer client:load />
+</BaseLayout>
